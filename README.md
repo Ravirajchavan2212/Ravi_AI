@@ -6,9 +6,9 @@ Ravi AI is a personal AI assistant developed using Python, Flask and Google Gemi
 
 ## 🌐 Live Website
 
-🚀 **Try Ravi AI:** [Open Ravi AI](YOUR_LIVE_WEBSITE_LINK_HERE)
+🚀 **Try Ravi AI:** [Open Ravi AI](https://ravi-ai-s9sg.onrender.com)
 
-*The live website link will be added after deployment.*
+*Built with Python, Flask and Google Gemini API.*
 
 ## ✨ Features
 
