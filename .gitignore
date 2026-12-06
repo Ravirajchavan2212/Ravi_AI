@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Virtual environment
 .venv/
 
@@ -10,4 +11,10 @@ __pycache__/
 
 # IDE settings
 .vscode/
+=======
+.env
+.venv/
+__pycache__/
+*.pyc
+>>>>>>> d0463eb2583ae0d6fdf4b9d880bc1e6636cc7f9f
 memory.json
