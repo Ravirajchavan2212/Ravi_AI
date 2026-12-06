@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ravi AI</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">R</div>
+        <h2>Ravi AI</h2>
+        <p>Your Personal AI</p>
+
+        <button class="new-chat" onclick="clearChat()">
+            + New Chat
+        </button>
+
+        <h3>Chat History</h3>
+        <div id="history-list"></div>
+
+        <div class="sidebar-bottom">
+            <span>Ravi AI v1.1</span>
+        </div>
+    </aside>
+
+    <section class="chat-section">
+
+        <header>
+            <div>
+                <h1>Ravi AI Assistant</h1>
+                <p>Your intelligent companion</p>
+            </div>
+            <span class="status">● Online</span>
+            <button class="clear-button" onclick="clearChat()">
+                Clear Chat
+            </button>
+        </header>
+
+        <div class="quick-actions">
+            <button onclick="quickPrompt('Explain a topic in simple English')">
+                📚 Explain a topic
+            </button>
+
+            <button onclick="quickPrompt('Help me with Python coding')">
+                💻 Coding help
+            </button>
+
+            <button onclick="quickPrompt('Give me some creative project ideas')">
+                💡 Generate ideas
+            </button>
+        </div>
+
+        <main id="chat-box">
+            <div class="message bot">
+                <div class="avatar">R</div>
+                <div class="message-content">
+                    Hello! I am Ravi AI. How can I help you today?
+                </div>
+            </div>
+        </main>
+
+        <div class="input-area">
+            <input
+                type="text"
+                id="user-input"
+                placeholder="Ask Ravi anything..."
+                autocomplete="off"
+            >
+
+            <button id="send-button" onclick="sendMessage()">
+                Send ➤
+            </button>
+        </div>
+
+        <footer>
+            Powered by Gemini · Ravi AI v1.1
+        </footer>
+
+    </section>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
