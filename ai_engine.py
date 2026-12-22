@@ -47,7 +47,7 @@ client = (
 
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 
-chat_history = []
+conversation_histories = {}
 
 
 # ==========================================
@@ -347,9 +347,11 @@ Write a useful, well-organized research report.
 # 6. MAIN RAVI AI FUNCTION
 # ==========================================
 
-def chat_with_ravi(user_input):
+def chat_with_ravi(user_input, conversation_id):
 
-    global chat_history
+    chat_history = conversation_histories.setdefault(
+        conversation_id, []
+    )
 
     user_input = user_input.strip()
 
@@ -752,7 +754,7 @@ def chat_with_ravi(user_input):
 
         # Keep recent conversation history
         if len(chat_history) > 20:
-            chat_history = chat_history[-20:]
+            del chat_history[:-20]
 
         return answer
 

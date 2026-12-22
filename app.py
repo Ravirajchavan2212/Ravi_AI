@@ -142,7 +142,15 @@ def chat():
             "reply": "Please enter a message."
         }), 400
 
-    response = ai_engine.chat_with_ravi(user_message)
+    conversation_id = session.setdefault(
+        "conversation_id",
+        uuid.uuid4().hex
+    )
+
+    response = ai_engine.chat_with_ravi(
+        user_message,
+        conversation_id
+    )
 
     if isinstance(response, dict) and response.get("type") == "approval_required":
         return jsonify({
@@ -499,13 +507,16 @@ def reject():
 @login_required
 def clear_chat():
 
-    ai_engine.chat_history.clear()
+    conversation_id = session.get("conversation_id")
+
+    if conversation_id:
+        ai_engine.conversation_histories.pop(
+            conversation_id, None
+        )
 
     return jsonify({
         "message": "Conversation cleared"
     })
-
-
 # ==========================================
 # APPLICATION START
 # ==========================================
