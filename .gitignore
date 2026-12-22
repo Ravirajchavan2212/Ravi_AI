@@ -1,20 +1,42 @@
-<<<<<<< HEAD
-# Virtual environment
+﻿# Python virtual environments
 .venv/
+.venv*/
+venv/
 
-# Private API keys
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
 
 # Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
 
 # IDE settings
 .vscode/
-=======
-.env
-.venv/
-__pycache__/
-*.pyc
->>>>>>> d0463eb2583ae0d6fdf4b9d880bc1e6636cc7f9f
+
+# Personal agent data
 memory.json
+agent_workspace/
+
+# Local databases and logs
+*.db
+*.sqlite3
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Generated RAG data
+data/vector_store.json
+
+# Temporary test files
+downloaded_sample.txt
+sample.txt
+sample_upload.txt
+test-embedding.json
+
+# Backup files
+.gitignore.backup

@@ -1,4 +1,10 @@
+
 Flask
+Flask-WTF==1.3.0
 python-dotenv
 google-genai
 gunicorn
+ddgs
+requests
+tzdata
+boto3

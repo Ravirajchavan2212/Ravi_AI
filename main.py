@@ -5,7 +5,11 @@ import os
 
 from memory import load_memory, save_memory, add_memory
 
+from rag.document_loader import load_text_file
 
+content = load_text_file("sample.txt")
+
+print(content)
 # Load API key
 load_dotenv()
 
