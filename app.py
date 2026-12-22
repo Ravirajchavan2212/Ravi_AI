@@ -1,4 +1,4 @@
-
+import memory
 import uuid
 import os
 import tempfile
@@ -513,6 +513,7 @@ def clear_chat():
         ai_engine.conversation_histories.pop(
             conversation_id, None
         )
+        memory.web_memories.pop(conversation_id, None)
 
     return jsonify({
         "message": "Conversation cleared"

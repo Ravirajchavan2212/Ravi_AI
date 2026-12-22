@@ -12,7 +12,7 @@ from google import genai
 
 from nvidia_engine import chat_with_nvidia_messages
 
-from memory import load_memory, add_memory, search_memory
+from memory import load_web_memory, add_web_memory
 from web_tools import get_search_results
 from agent_planner import plan_task
 from core.orchestrator import run_task
@@ -367,8 +367,7 @@ def chat_with_ravi(user_input, conversation_id):
         information = user_input[14:].strip()
 
         if information:
-            return add_memory(information)
-
+            return add_web_memory(conversation_id, information)
         return "Please tell me what to remember."
 
     # --------------------------------------
@@ -589,7 +588,7 @@ def chat_with_ravi(user_input, conversation_id):
     # E. NORMAL CONVERSATION AND MEMORY
     # --------------------------------------
 
-    saved_memory = load_memory()
+    saved_memory = load_web_memory(conversation_id)
 
     current_datetime = get_current_datetime()
 

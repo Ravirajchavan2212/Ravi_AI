@@ -5,7 +5,33 @@ from pathlib import Path
 from datetime import datetime
 
 MEMORY_FILE = Path(__file__).resolve().parent / "memory.json"
+# Separate personal memory for each web browser session
+web_memories = {}
 
+
+def load_web_memory(session_id):
+    return web_memories.get(session_id, [])
+
+
+def add_web_memory(session_id, information):
+    information = information.strip()
+
+    if not information:
+        return "Please provide information to remember."
+
+    memory = web_memories.setdefault(session_id, [])
+
+    for item in memory:
+        if item["content"].lower() == information.lower():
+            return "I already remember this information."
+
+    memory.append({
+        "category": detect_category(information),
+        "content": information,
+        "created_at": datetime.now().strftime("%Y-%m-%d")
+    })
+
+    return "I have saved this information to my personal memory."
 
 def save_memory(memory):
     """Save structured memories permanently."""
